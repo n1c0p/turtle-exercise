@@ -20,19 +20,49 @@ import shlex
 import turtle
 
 import albero
+import armonografo
 import drago
+import epitrocoide
+import felce
+import fillotassi
+import hilbert
+import julia
 import koch
+import levy
+import lissajous
+import lsystem
 import mandelbrot
+import pianta
+import pitagora
+import rosa
 import sierpinski
 import spirograph
+import tappeto
 
 FIGURE = {
+    # curve matematiche
     "spirografo": spirograph,
+    "epitrocoide": epitrocoide,
+    "rosa": rosa,
+    "lissajous": lissajous,
+    "armonografo": armonografo,
+    # frattali ricorsivi
     "koch": koch,
     "albero": albero,
+    "pitagora": pitagora,
     "sierpinski": sierpinski,
+    "tappeto": tappeto,
     "drago": drago,
+    "levy": levy,
+    "hilbert": hilbert,
+    "lsystem": lsystem,
+    # frattali a punti / insiemi
+    "felce": felce,
     "mandelbrot": mandelbrot,
+    "julia": julia,
+    # pattern generativi
+    "fillotassi": fillotassi,
+    "pianta": pianta,
 }
 
 FORME_TARTARUGA = ["turtle", "arrow", "classic", "circle", "square", "triangle"]
