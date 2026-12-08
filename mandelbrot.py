@@ -40,9 +40,12 @@ def punto(px, py, larghezza, centro_x, centro_y, zoom):
     return complex(centro_x + px * unita, centro_y + py * unita)
 
 
-def fuga(c, iterazioni):
-    """Iterazioni prima che |z| superi 2; `iterazioni` se non scappa mai."""
-    z = 0j
+def fuga(z, c, iterazioni):
+    """Ripete z = z*z + c: iterazioni prima che |z| superi 2, `iterazioni` se non scappa.
+
+    Mandelbrot: z parte da 0 e c e' il punto del piano.
+    Julia (julia.py): z parte dal punto del piano e c e' fisso.
+    """
     for n in range(iterazioni):
         z = z * z + c
         if abs(z) > 2:
@@ -52,6 +55,16 @@ def fuga(c, iterazioni):
 
 def disegna(t, iterazioni=60, passo=4, larghezza=640, centro_x=-0.6, centro_y=0.0,
             zoom=1.0, hue=0.6, velocita=2):
+    disegna_insieme(t, lambda p: fuga(0j, p, iterazioni), iterazioni, passo, larghezza,
+                    centro_x, centro_y, zoom, hue, velocita)
+
+
+def disegna_insieme(t, valuta, iterazioni, passo, larghezza, centro_x, centro_y, zoom,
+                    hue, velocita):
+    """Disegna riga per riga; valuta(punto) restituisce le iterazioni di fuga.
+
+    Condivisa con julia.py: cambia solo la funzione `valuta`.
+    """
     # disegno manuale: lo schermo si aggiorna solo con t.screen.update()
     t.screen.tracer(0)
     t.pensize(passo)
@@ -62,7 +75,7 @@ def disegna(t, iterazioni=60, passo=4, larghezza=640, centro_x=-0.6, centro_y=0.
         # colore di ogni punto della riga (None = dentro l'insieme, resta nero)
         colori = []
         for px in colonne:
-            n = fuga(punto(px, py, larghezza, centro_x, centro_y, zoom), iterazioni)
+            n = valuta(punto(px, py, larghezza, centro_x, centro_y, zoom))
             colori.append(None if n == iterazioni
                           else hsv_to_rgb((hue + n / iterazioni) % 1, 1, 1))
 

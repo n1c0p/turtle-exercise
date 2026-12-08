@@ -114,7 +114,7 @@ class App:
         self.schermo = turtle.TurtleScreen(tela)
         self.schermo.bgcolor("black")
         self.t = Tartaruga(self.schermo)
-        # zoom col mouse su Mandelbrot: sinistro ingrandisce, destro rimpicciolisce
+        # zoom col mouse su Mandelbrot e Julia: sinistro ingrandisce, destro rimpicciolisce
         # (Button-3 = destro su Linux/Windows, Button-2 = destro su macOS)
         tela.bind("<Button-1>", lambda e: self.zoom_mouse(e, 2))
         tela.bind("<Button-2>", lambda e: self.zoom_mouse(e, 0.5))
@@ -279,8 +279,12 @@ class App:
         self.t.ferma = True  # la prossima mossa della tartaruga lancia Interrotto
 
     def zoom_mouse(self, evento, fattore):
-        """Mandelbrot: centra sul punto cliccato, moltiplica lo zoom e ridisegna."""
-        if self.figura.get() != "mandelbrot" or self.disegnando:
+        """Mandelbrot/Julia: centra sul punto cliccato, moltiplica lo zoom e ridisegna.
+
+        Vale per ogni figura che ha i parametri della vista sul piano complesso.
+        """
+        vista = {"larghezza", "centro_x", "centro_y", "zoom"}
+        if not vista <= self.campi.keys() or self.disegnando:
             return
         valori = self.leggi_parametri()
         if valori is None:

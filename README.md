@@ -1,8 +1,10 @@
 # turtle-exercise
 
-Disegni animati con il modulo `turtle` di Python: uno spirografo e cinque frattali
-(Koch, albero, Sierpinski, drago, Mandelbrot). Unica dipendenza: Pillow, per
-salvare in PNG dall'interfaccia grafica (uv la installa da solo).
+Disegni animati con il modulo `turtle` di Python: 19 figure tra curve matematiche
+(spirografo, rosa, Lissajous, armonografo...), frattali (Koch, Hilbert, Mandelbrot,
+Julia, felce di Barnsley, generatore L-system...) e pattern generativi. Unica
+dipendenza: Pillow, per salvare in PNG dall'interfaccia grafica (uv la installa
+da solo).
 
 ## Requisiti
 
@@ -28,7 +30,7 @@ Finestra unica: parametri a sinistra, disegno a destra.
   ripristinare i valori iniziali
 - **Salva PNG**: salva il disegno come immagine 800×800 (bordi sfumati, più puliti
   che a schermo)
-- **Zoom su Mandelbrot**: click sinistro centra sul punto e ingrandisce ×2, click
+- **Zoom su Mandelbrot e Julia**: click sinistro centra sul punto e ingrandisce ×2, click
   destro rimpicciolisce ×2. I campi `centro-x`, `centro-y` e `zoom` si aggiornano,
   così puoi copiarli o salvare il PNG. Zoomando in profondità alza `iterazioni`
 - sotto i pulsanti: spiegazione della figura e tempo impiegato
@@ -68,6 +70,12 @@ uv run main.py albero --angolo 40 --riduzione 0.75 --tartaruga arrow --sfondo na
 uv run main.py sierpinski --livello 7 --velocita 0
 uv run main.py drago --livello 14 --velocita 20 --colore orange
 uv run main.py mandelbrot --zoom 50 --centro-x -0.745 --centro-y 0.11 --iterazioni 200
+uv run main.py julia --c-x -0.4 --c-y 0.6
+uv run main.py lsystem --preset cespuglio --livelli 4
+uv run main.py lsystem --preset personalizzato --assioma F --regole "F=F+F-F-F+F" --angolo 90 --livelli 4
+uv run main.py rosa --n 7 --d 3
+uv run main.py fillotassi --angolo 137.0
+uv run main.py pianta --seme 42
 ```
 
 ## Opzioni comuni
@@ -88,7 +96,7 @@ Ogni figura ha `--velocita N`: lo schermo si aggiorna ogni N movimenti.
 - numero più alto = animazione più veloce
 - `0` = disegno istantaneo, si vede solo il risultato
 
-In `mandelbrot` N indica ogni quante **righe** aggiornare lo schermo.
+In `mandelbrot` e `julia` N indica ogni quante **righe** aggiornare lo schermo.
 
 ## Figure e parametri
 
@@ -171,6 +179,45 @@ Nell'interfaccia grafica si esplora col mouse (click sinistro / destro).
 Zoom interessanti: `--centro-x -0.745 --centro-y 0.11 --zoom 50`,
 `--centro-x -1.25 --centro-y 0.02 --zoom 20`.
 
+### Altre figure
+
+Parametri completi e default: `uv run main.py FIGURA --help`, oppure nella GUI.
+
+**Curve matematiche**
+
+- `epitrocoide`: lo spirografo "al contrario", il cerchio rotola *fuori*.
+  Parametri come `spirografo` (`--R`, `--r`, `--d`), scala automatica con `--raggio`.
+- `rosa`: r = cos(k·θ) con k = n/d. `--n`, `--d` (k intero dispari = k petali, pari = 2k).
+- `lissajous`: due oscillazioni, `--a`, `--b` (frequenze) e `--fase` in gradi.
+- `armonografo`: due pendoli che si smorzano. Frequenze `--f1`…`--f4`, fasi
+  `--fase1`…`--fase4`, `--smorzamento`, `--durata`.
+
+**Frattali ricorsivi**
+
+- `pitagora`: albero di quadrati. `--livello`, `--lato`, `--angolo` (45 = simmetrico).
+- `tappeto`: tappeto di Sierpinski. `--livello`, `--lato`, `--colore`.
+- `levy`: curva C di Lévy. `--livello`, `--lunghezza`, `--colore`.
+- `hilbert`: curva che riempie il quadrato, sfumata lungo il percorso. `--livello`, `--lato`.
+- `lsystem`: generatore a regole di riscrittura, scala e centra da solo.
+  `--preset` tra `pianta`, `cespuglio`, `koch`, `hilbert`, `drago`, `sierpinski`,
+  `gosper`, oppure `personalizzato` per usare `--assioma`, `--regole` (separate da `;`),
+  `--angolo`, `--direzione`. Simboli: `F`/`G` avanti, `f` salto, `+`/`-` gira,
+  `[`/`]` ramo, `|` inversione.
+
+**Frattali a punti e insiemi**
+
+- `felce`: felce di Barnsley, punti casuali con 4 trasformazioni. `--punti`, `--altezza`,
+  `--colore`, `--diametro`.
+- `julia`: come Mandelbrot ma con c fisso (`--c-x`, `--c-y`); stessi parametri di vista
+  e zoom col mouse. Da provare: `-0.4 0.6`, `0.285 0.01`, `-0.70176 -0.3842`.
+
+**Pattern generativi**
+
+- `fillotassi`: semi del girasole con l'angolo aureo. `--punti`, `--angolo` (prova
+  137.0 o 138.0), `--spaziatura`, `--diametro`.
+- `pianta`: albero con rami casuali. `--variazione` (quanto è storto), `--seme`
+  (0 = nuova a ogni disegno, altro numero = sempre la stessa pianta).
+
 ## Struttura
 
 ```
@@ -181,7 +228,11 @@ koch.py         fiocco di Koch
 albero.py       albero binario
 sierpinski.py   triangolo di Sierpinski
 drago.py        curva del drago
-mandelbrot.py   insieme di Mandelbrot
+mandelbrot.py   insieme di Mandelbrot (+ disegno condiviso con julia.py)
+julia.py        insiemi di Julia
+epitrocoide.py  rosa.py  lissajous.py  armonografo.py       curve matematiche
+pitagora.py  tappeto.py  levy.py  hilbert.py  lsystem.py    frattali ricorsivi
+felce.py  fillotassi.py  pianta.py                          punti e pattern
 ```
 
 Ogni file di figura espone `disegna(t, parametro=default, ...)`. Le opzioni da riga
@@ -198,6 +249,7 @@ sia nella tela dell'interfaccia grafica.
 1. Crea `nuova.py` con una funzione `disegna(t, ...)`: ogni parametro con un default
    diventa automaticamente un'opzione `--parametro` e un campo nell'interfaccia.
    Per la velocità usa `t.screen.tracer(...)`, non `turtle.tracer(...)`.
+   Non usare nomi già presi dalle opzioni comuni (`tartaruga`, `sfondo`, `dimensione`).
 2. In `main.py` aggiungi `import nuova` e la riga `"nuova": nuova,` nel dizionario `FIGURE`.
 
 La docstring del file viene mostrata da `uv run main.py nuova --help` e nell'interfaccia.
